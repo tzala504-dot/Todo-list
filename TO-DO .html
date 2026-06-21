@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TODO List</title>
+    <!-- Latest compiled and minified CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Latest compiled JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<style>
+    body {
+
+        background: linear-gradient(rgba(217, 230, 250), rgba(96, 154, 247));
+    }
+
+    .div {
+        height: 50px;
+        width: 50%;
+        border-radius: 18px;
+        border: none;
+        background-color: white;
+        font-size: 19px;
+        font-weight: 600;
+        margin: auto;
+    }
+
+    input {
+        height: 47px;
+        width: 79%;
+        border: none;
+        border-radius: 20px;
+        background-color: white;
+        font-weight: 600;
+        padding: 10px;
+    }
+
+    input:focus {
+        outline: none;
+        border: none;
+        background-color: white;
+    }
+
+    button {
+        height: 50px;
+        width: 20%;
+        border: none;
+        border-radius: 20px;
+        background-color: #6b7280;
+        color: white;
+        position: relative;
+        left: 25px;
+        top: 0px;
+        font-weight: 600;
+    }
+
+    /* button:hover {
+        background-color: #3b82f6;
+        transition: 1ms;
+    } */
+
+    /* .click {
+        overflow: hidden;
+    }
+    .click:hover {
+        transform: rotate(0deg) scale(1.1);
+        transition: 1ms;
+        cursor: pointer;
+    } */
+    h1 {
+        margin: 60px;
+        font-size: 75px;
+    }
+
+    .list {
+        background-color: #fffefeb3;
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.3rem;
+        width: 47%;
+        padding: 0.8rem 1rem;
+        border-radius: 1.3rem;
+        height: 60px;
+        align-items: center;
+    }
+
+    .check {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+
+    }
+
+    .text-area {
+        flex-grow: 1;
+    }
+
+    .del-btn {
+        background: none;
+        border: none;
+        font-size: 20px;
+        color: #050505;
+        cursor: pointer;
+    }
+
+    .del-btn:hover {
+        color: #ef4444;
+    }
+
+    .completed {
+        background-color: #4ade80 !important;
+        /* Green */
+    }
+
+    .not-completed {
+        background-color: #f87171 !important;
+        /* Red */
+    }
+</style>
+
+<body>
+    <div class="col-md-12 min-vh-100">
+        <div class="col-md-10 m-auto text-center justify-content-center">
+            <div class="col-md-10 m-auto">
+                <h1>Goal Setter</h1>
+                <div class="col-md-9 div">
+                    <input type="text" id="input" placeholder="What's on your mind today?" />
+                    <button class="add">Add</button>
+                </div>
+            </div>
+            <div class="container my-5">
+                <ul class="d-flex flex-column gap-2 text-start align-items-center">
+
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+
+        let input = document.querySelector("#input");
+        let btn = document.querySelector('.add');
+        let todolist = [];
+        let ul = document.querySelector("ul");
+
+        btn.addEventListener("click", addList);
+
+        function setTodos() {
+            localStorage.setItem("todoList", JSON.stringify(todolist));
+        }
+
+        function showTodoList() {
+            ul.innerHTML = "";
+            let list = JSON.parse(localStorage.getItem("todoList"));
+            console.log(list);
+
+            list.forEach((todo, index) => {
+                let li = document.createElement("li");
+                // li.textContent = todo.title;
+                // Add Classlist(list)
+                li.classList.add("list")
+
+                let checkbox = document.createElement("input");
+                // checkbox.innerHTML = `bi-check-circle-fill`;
+                checkbox.type = "checkbox";
+                checkbox.checked = todo.completed;
+                checkbox.classList.add("check");
+
+                checkbox.addEventListener("change", () => {
+                    todolist[index].completed = checkbox.checked;
+                    setTodos();
+
+                    showTodoList();
+                });
+
+                // Text
+                let span = document.createElement("span");
+                span.textContent = todo.title;
+                span.classList.add("text-area");
+
+
+                // Delete Button
+                let delBtn = document.createElement("button");
+                delBtn.innerHTML = `<i class="bi bi-trash"></i>`;
+                delBtn.classList.add("del-btn");
+
+                delBtn.addEventListener("click", () => {
+                    todolist.splice(index, 1);
+                    setTodos();
+                    showTodoList();
+                });
+
+                // Append
+                li.append(checkbox);
+                li.append(span);
+                li.append(delBtn);
+                ul.append(li);
+            });
+
+            // ul.append(li);
+            // console.log(todo.title);
+        }
+
+        showTodoList();
+        function addList() {
+            let value = input.value;
+            todolist.push({ title: value, completed: false });
+            console.log(todolist);
+            setTodos();
+            showTodoList();
+        }
+    </script>
+</body>
+
+</html>
